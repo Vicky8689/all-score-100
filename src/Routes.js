@@ -124,7 +124,7 @@ const routes = createBrowserRouter([
 
   /* ADMIN */
   {
-    path: "/admin/add-course",
+    path: "admin/add-course",
     element: <AddCourse />,
   },
   {

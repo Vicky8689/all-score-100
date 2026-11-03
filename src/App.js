@@ -8,9 +8,8 @@ const App = () => {
 
   return (
     <div>
-        
-       <RouterProvider router={routes} />
-       <ToastContainer position="top-right" autoClose={3000} />
+      <RouterProvider router={routes} />
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };

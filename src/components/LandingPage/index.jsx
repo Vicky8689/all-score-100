@@ -40,53 +40,41 @@ const Index = () => {
 
   return (
     <>
-      {/* <Navbar /> */}
-
-      {/* image */}
       <CustomCarousel />
 
-      {/* Facts Section */}
-      <div className="container-fluid bg-secondary py-5">
-        <div className="container">
-          <div className="row">
-
-            {facts.map((fact, index) => (
-
-              <div
-                className="col-lg-3"
-                key={fact.factId}
-                data-aos="fade-up"
-                data-aos-delay={(index + 1) * 100}
-              >
-
-                <div className="d-flex counter">
-
-                  <h1 className="me-3 text-primary">
-                    {fact.title}
-                  </h1>
-
-                  <h5 className="text-white mt-1">
-                    {fact.description}
-                  </h5>
-
+      {facts.length > 0 && (
+        <div className="container-fluid bg-secondary py-5">
+          <div className="container">
+            <div className="row g-4">
+              {facts.map((fact, index) => (
+                <div
+                  className="col-lg-3 col-md-6"
+                  key={fact.factId}
+                  data-aos="fade-up"
+                  data-aos-delay={(index + 1) * 100}
+                >
+                  <div className="h-100 rounded-4 bg-white shadow-sm border-0 px-4 py-4 d-flex align-items-center justify-content-center text-center">
+                    <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
+                      <h1 className="mb-0 text-primary fw-bold">{fact.title}</h1>
+                      <h5 className="mb-0 text-secondary fw-semibold">{fact.description}</h5>
+                    </div>
+                  </div>
                 </div>
-
-              </div>
-
-            ))}
-
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <About />
-      <Services />
+<section id="courses-section">
+  <Services />
+</section>
       <SuccessStories />
       <Blog />
       <Team />
       <Testimonial />
       <Contact />
-      {/* <Footer /> */}
     </>
   );
 };
