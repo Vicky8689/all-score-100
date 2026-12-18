@@ -6,79 +6,87 @@ import { loginUser, registerUser } from "../../Services/authService";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 function AuthTabs() {
-//regiser 
-const [firstName, setFirstName] = useState("");
-const [lastName, setLastName] = useState("");
-const [phoneNo, setPhoneNo] = useState("");
-const [regEmail, setRegEmail] = useState("");
-const [regPassword, setRegPassword] = useState("");
+  //regiser 
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phoneNo, setPhoneNo] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [regPassword, setRegPassword] = useState("");
 
-const handleRegister = async (e) => {
-  e.preventDefault();
+  const handleRegister = async (e) => {
+    e.preventDefault();
 
-  try {
-    const userData = {
-      firstName,
-      lastName,
-      phoneNo,
-      email: regEmail,
-      password: regPassword
-    };
+    try {
+      const userData = {
+        firstName,
+        lastName,
+        phoneNo,
+        email: regEmail,
+        password: regPassword
+      };
 
-    await registerUser(userData);
+      await registerUser(userData);
 
-    toast.success("Registration successful 🎉");
+      toast.success("Registration successful 🎉");
 
-    // reset fields
-    setFirstName("");
-    setLastName("");
-    setPhoneNo("");
-    setRegEmail("");
-    setRegPassword("");
+      // reset fields
+      setFirstName("");
+      setLastName("");
+      setPhoneNo("");
+      setRegEmail("");
+      setRegPassword("");
 
-    // switch tab immediately
-    setActiveTab("login");
+      // switch tab immediately
+      setActiveTab("login");
 
-  } catch (error) {
-    toast.error("User already exists ❌");
-  }
-};
+    } catch (error) {
+      toast.error("User already exists ❌");
+    }
+  };
   const location = useLocation();
   const [activeTab, setActiveTab] = useState(location.state?.tab || 'login');
   const navigate = useNavigate();  // Initialize the navigate function
-const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   // Handle form submission for login
-const handleLogin = async (e) => {
-  e.preventDefault();
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
-  try {
-    const result = await loginUser(email, password);
+    try {
+      const result = await loginUser(email, password);
 
-    if (result && result.statusCode === 200) {
-      toast.success("Login successful 🎉");
-      localStorage.setItem("user", JSON.stringify(result.data));
-      const token =
-        result.data?.token ||
-        result.data?.accessToken ||
-        result.data?.jwtToken ||
-        result.token ||
-        result.accessToken;
-
-      if (token) {
-        localStorage.setItem("token", token);
+      if (result && result.statusCode === 200) {
+        toast.success("Login successful 🎉");
+        sessionStorage.setItem("user", JSON.stringify(result.data));
+        const token =
+          result.data?.token ||
+          result.data?.accessToken ||
+          result.data?.jwtToken ||
+          result.token ||
+          result.accessToken;
+        // console.log(result.data);
+        if (token) {
+          sessionStorage.setItem("token", token);
+        }
+        if(result.data?.role=="Student"){
+          navigate("/home");
+        }
+        else if(result.data?.role=="Admin"){
+          navigate("/admin/course-management");
+        }else{
+          navigate("/home");
+        }
+        
+      } else {
+        toast.error(result?.message || "Invalid email or password ❌");
       }
-      navigate("/home");
-    } else {
-      toast.error(result?.message || "Invalid email or password ❌");
+    } catch (error) {
+      toast.error("Login failed. Please try again ⚠️");
     }
-  } catch (error) {
-    toast.error("Login failed. Please try again ⚠️");
-  }
-};
+  };
 
   return (<div>
-    
+
     <div className="d-flex align-items-center justify-content-center vh-100" style={{ backgroundColor: '#e0f7fa' }}>
       <div className="container p-4 shadow bg-white rounded" style={{ maxWidth: '450px' }}>
         {/* Tab Navigation */}
@@ -110,23 +118,23 @@ const handleLogin = async (e) => {
                 <h4 className="mb-3 text-center">Welcome Back</h4>
 
                 <div className="form-group mb-3">
-                 <input
-  type="text"
-  className="form-control"
-  placeholder="Email"
-  value={email}
-  onChange={(e) => setEmail(e.target.value)}
-/>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
 
                 <div className="form-group mb-3">
                   <input
-  type="password"
-  className="form-control"
-  placeholder="Password"
-  value={password}
-  onChange={(e) => setPassword(e.target.value)}
-/>
+                    type="password"
+                    className="form-control"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                 </div>
 
                 <div className="d-flex justify-content-between align-items-center mb-3">
@@ -162,53 +170,53 @@ const handleLogin = async (e) => {
           {/* Register Form */}
           {activeTab === 'register' && (
             <div className="tab-pane fade show active">
-           <form onSubmit={handleRegister}>
+              <form onSubmit={handleRegister}>
                 <h4 className="mb-3 text-center">Create Account</h4>
 
                 <div className="form-group mb-3">
-                 <input
-  type="text"
-  className="form-control"
-  placeholder="First Name"
-  value={firstName}
-  onChange={(e) => setFirstName(e.target.value)}
-/></div>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="First Name"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                  /></div>
 
                 <div className="form-group mb-3">
-<input
-  type="text"
-  className="form-control"
-  placeholder="Last Name"
-  value={lastName}
-  onChange={(e) => setLastName(e.target.value)}
-/>                </div>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Last Name"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                  />                </div>
 
                 <div className="form-group mb-3">
-<input
-  type="tel"
-  className="form-control"
-  placeholder="Phone Number"
-  value={phoneNo}
-  onChange={(e) => setPhoneNo(e.target.value)}
-/>                </div>
+                  <input
+                    type="tel"
+                    className="form-control"
+                    placeholder="Phone Number"
+                    value={phoneNo}
+                    onChange={(e) => setPhoneNo(e.target.value)}
+                  />                </div>
 
                 <div className="form-group mb-3">
-<input
-  type="email"
-  className="form-control"
-  placeholder="Email"
-  value={regEmail}
-  onChange={(e) => setRegEmail(e.target.value)}
-/>                </div>
+                  <input
+                    type="email"
+                    className="form-control"
+                    placeholder="Email"
+                    value={regEmail}
+                    onChange={(e) => setRegEmail(e.target.value)}
+                  />                </div>
 
                 <div className="form-group mb-3">
-<input
-  type="password"
-  className="form-control"
-  placeholder="Password"
-  value={regPassword}
-  onChange={(e) => setRegPassword(e.target.value)}
-/>                </div>
+                  <input
+                    type="password"
+                    className="form-control"
+                    placeholder="Password"
+                    value={regPassword}
+                    onChange={(e) => setRegPassword(e.target.value)}
+                  />                </div>
 
                 <div className="form-check mb-3 text-center">
                   <input
@@ -243,7 +251,7 @@ const handleLogin = async (e) => {
       </div>
     </div>
     <ToastContainer position="top-right" autoClose={3000} />
-    
+
   </div>
   );
 }

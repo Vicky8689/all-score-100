@@ -29,6 +29,8 @@ import SolutionReviewPage from "./Pages/MockTest/SolutionReviewPage";
 import CreateExam from "./components/Admin/Exame/CreateExam";
 import CreateExamWord from "./components/Admin/Exame/CreateExamWord";
 import CreateVideoLecture from "./components/VideoLectures/CreateVideoLecture";
+import CourseManagement from "./components/Admin/Course/CourseManagement";
+import CreatePdfLecture from "./components/PDF/CreatePdfLecture";
 const routes = createBrowserRouter([
   {
     element: <AppShell />,
@@ -128,17 +130,26 @@ const routes = createBrowserRouter([
     element: <AddCourse />,
   },
   {
+  path:"/admin/course-management",
+  element:<CourseManagement/>
+},
+  {
         path: "admin/exams/create-from-excel",
         element: <CreateExam />,
   },
   {
-        path: "admin/exams/create-from-word",
+        path: "admin/Content/create-from-word",
         element: <CreateExamWord />,
   },
   {
-        path: "admin/exams/add-Lecture-video",
+        path: "admin/Content/add-Lecture-video",
         element: <CreateVideoLecture />,
+  },
+  {
+        path: "admin/Content/add-Lecture-Notes",
+        element: <CreatePdfLecture />,
   }
+
 
     ],
   },

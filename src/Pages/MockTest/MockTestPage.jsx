@@ -30,12 +30,12 @@ const numberOfQuestions = Number(
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("user");
+    const savedUser = sessionStorage.getItem("user");
     if (savedUser) {
       try {
         setUser(JSON.parse(savedUser));
       } catch (e) {
-        console.error("Failed to parse user from localStorage", e);
+        console.error("Failed to parse user from sessionStorage", e);
       }
     }
   }, []);
@@ -93,9 +93,9 @@ const numberOfQuestions = Number(
       
       if (result && result.attemptId) {
         // Clear local progress on successful submit
-        localStorage.removeItem(`mock_test_${testId}`);
+        sessionStorage.removeItem(`mock_test_${testId}`);
         // Store answers temporarily for solutions review if backend doesn't provide them yet
-        localStorage.setItem(`last_answers_${testId}`, JSON.stringify(answers));
+        sessionStorage.setItem(`last_answers_${testId}`, JSON.stringify(answers));
         
         navigate(`/mock-test/${testId}/result/${result.attemptId}`);
       } else {

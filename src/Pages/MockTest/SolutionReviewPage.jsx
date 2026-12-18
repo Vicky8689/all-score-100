@@ -13,7 +13,7 @@ const SolutionReviewPage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const savedAnswers = localStorage.getItem(`last_answers_${testId}`);
+    const savedAnswers = sessionStorage.getItem(`last_answers_${testId}`);
     if (savedAnswers) {
       setAnswers(JSON.parse(savedAnswers));
     }

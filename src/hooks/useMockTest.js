@@ -3,23 +3,23 @@ import { useState, useEffect } from "react";
 export const useMockTest = (testId, questions) => {
   const STORAGE_KEY = `mock_test_${testId}`;
   
-  // Initial state from localStorage or defaults
+  // Initial state from sessionStorage or defaults
   const [answers, setAnswers] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = sessionStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved).answers : {};
   });
 
   const [status, setStatus] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = sessionStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved).status : (questions || []).reduce((acc, q) => ({ ...acc, [q.id]: "not-visited" }), {});
   });
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
-  // Auto-save to localStorage
+  // Auto-save to sessionStorage
   useEffect(() => {
     if (questions && questions.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, status }));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, status }));
     }
   }, [answers, status, STORAGE_KEY, questions]);
 

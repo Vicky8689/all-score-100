@@ -38,12 +38,12 @@ const numberOfQuestions = Number(
 
   useEffect(() => {
     // Fetch logged in user
-    const savedUser = localStorage.getItem("user");
+    const savedUser = sessionStorage.getItem("user");
     if (savedUser) {
       try {
         setUser(JSON.parse(savedUser));
       } catch (e) {
-        console.error("Failed to parse user from localStorage", e);
+        console.error("Failed to parse user from sessionStorage", e);
       }
     }
 
